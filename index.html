@@ -158,6 +158,11 @@ body:not(.authenticated) .app{display:none!important}
 .authpasswrap{position:relative;display:flex;align-items:center}.authpasswrap input{padding-right:76px}.authpass-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:auto!important;height:32px!important;margin-top:0!important;padding:0 8px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:12px;font-weight:600;cursor:pointer;z-index:2}.authpass-toggle:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}.authpass-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .authbox button{width:100%;height:48px;border-radius:12px;background:var(--btn);color:white;font-weight:600;margin-top:24px}
 .authbox .authswitch{background:transparent;color:var(--acc);margin-top:8px}
+.authload{display:none;align-items:center;gap:16px;font-size:14px;line-height:24px;color:var(--mut)}
+.authspin{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--acc);animation:authspin .8s linear infinite}
+@keyframes authspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.authspin{animation-duration:2.4s}}
+body.authchecking .authbox{display:none}body.authchecking .authload{display:flex}
 .authmsg{min-height:24px;font-size:13px;color:var(--mut);margin-top:16px;line-height:20px}
 .authout{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mut);width:100%;cursor:pointer}.authout:hover{color:var(--ink)}
 
@@ -167,14 +172,56 @@ body:not(.authenticated) .app{display:none!important}
 .early-values{display:block;text-align:right;flex:none;margin-left:auto;min-width:152px;font-variant-numeric:tabular-nums}
 .early-values small{text-align:right;font-weight:500}
 .early-row>span{min-width:0}
+.early-row{align-items:flex-start;padding:8px 0}
+.edot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--in)}
+.early-row.w .edot{background:#E0A100}.early-row.o .edot{background:var(--out)}
+.early-values.w{color:color-mix(in srgb,#E0A100 70%,var(--ink))}.early-values.o{color:var(--out)}
+.early-values.w small,.early-values.o small{color:inherit}
 .early-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
 .early-nav button{width:36px;height:36px;border-radius:12px;background:var(--soft);color:var(--acc);font-size:24px;line-height:32px;font-weight:600}
 .early-nav button:disabled{opacity:.35;cursor:default}
 
+/* Simulador financeiro */
+#sim{max-width:560px}
+#sim .dp{padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:600px){#sim .dp{padding:24px 24px calc(24px + env(safe-area-inset-bottom))}}
+@media(min-width:900px){#sim{max-width:720px}}
+#sim .hint{margin:0 0 16px}#sim .hint#smH{margin:8px 0 0}
+#smK button{padding:0 4px;font-size:13px;white-space:nowrap}
+.two.one{grid-template-columns:1fr}
+.early-sim{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:8px}.early-sim .lnk{margin-top:0}
+.row.sm-ed{padding-left:8px;border-radius:16px;background:var(--bg)}
+.nw,.sm-t b,.sm-v{white-space:nowrap}
+.sm-sum{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px}.sm-t:nth-child(3){grid-column:1/-1}
+@media(min-width:600px){.sm-sum{grid-template-columns:repeat(3,minmax(0,1fr))}.sm-t:nth-child(3){grid-column:auto}}
+.sm-t{min-width:0;padding:16px;border-radius:16px;background:var(--bg)}
+.sm-t small{display:block}
+.sm-t b{display:block;margin:4px 0;font-size:20px;line-height:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sm-t b.s1{font-size:17px}.sm-t b.s2{font-size:14px}
+.sm-t b.o{color:var(--out)}.sm-t b.in{color:var(--in)}.sm-t b.w{color:color-mix(in srgb,#E0A100 70%,var(--ink))}
+.sm-al{display:grid;gap:8px;margin-top:16px}
+.sm-a{display:flex;align-items:flex-start;gap:8px;padding:8px 16px;border-radius:16px;font-size:14px;line-height:24px}
+.sm-a i{flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:currentColor}
+.sm-a span{color:var(--ink)}
+.sm-a.o{background:color-mix(in srgb,var(--out) 12%,transparent)}.sm-a.o i{color:var(--out)}
+.sm-a.w{background:color-mix(in srgb,#E0A100 14%,transparent)}.sm-a.w i{color:#E0A100}
+.sm-a.g{background:color-mix(in srgb,var(--in) 12%,transparent)}.sm-a.g i{color:var(--in)}
+.sm-ch{margin-top:16px}.sm-ch svg{max-height:240px}
+.sm-det{margin-top:24px}
+.sm-det summary{display:flex;align-items:center;justify-content:space-between;min-height:40px;font-weight:600;cursor:pointer;list-style:none}
+.sm-det summary::-webkit-details-marker{display:none}
+.sm-det summary::after{content:"⌄";color:var(--mut);transition:transform .2s}.sm-det[open] summary::after{transform:rotate(180deg)}
+.sm-r{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;padding:8px 0;box-shadow:inset 0 -1px 0 var(--line)}.sm-r:last-child{box-shadow:none}
+.sm-m{grid-column:1/-1;display:flex;align-items:center}
+.sm-r small{display:block}
+.sm-v{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+.sm-v.w{color:color-mix(in srgb,#E0A100 70%,var(--ink))}.sm-v.o{color:var(--out)}
+.sm-r.w .edot{background:#E0A100}.sm-r.o .edot{background:var(--out)}.sm-r.n .edot{background:var(--ck)}
+@media(min-width:600px){.sm-r{grid-template-columns:168px 1fr 1fr}.sm-m{grid-column:auto}}
 </style>
 </head>
-<body>
-<div class="authveil" id="authveil"><div class="authbox"><div class="authbrand">Ciclo</div><h2 id="authhead">Entrar no Ciclo</h2><p>Suas finanças, com segurança e em todos os seus dispositivos.</p><form id="authform"><label for="authemail">E-mail</label><input id="authemail" type="email" autocomplete="email" required><label for="authpass">Senha</label><div class="authpasswrap"><input id="authpass" type="password" autocomplete="current-password" minlength="8" required><button class="authpass-toggle" id="authpass-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div><button id="authsubmit" type="submit">Entrar</button></form><button class="authswitch" id="authswitch" type="button">Criar uma conta</button><div class="authmsg" id="authmsg" role="status" aria-live="polite"></div></div></div>
+<body class="authchecking">
+<div class="authveil" id="authveil"><div class="authload" id="authload" role="status" aria-live="polite"><span class="authspin" aria-hidden="true"></span><span id="authloadt">Verificando sessão…</span></div><div class="authbox"><div class="authbrand">Ciclo</div><h2 id="authhead">Entrar no Ciclo</h2><p>Suas finanças, com segurança e em todos os seus dispositivos.</p><form id="authform"><label for="authemail">E-mail</label><input id="authemail" type="email" autocomplete="email" required><label for="authpass">Senha</label><div class="authpasswrap"><input id="authpass" type="password" autocomplete="current-password" minlength="8" required><button class="authpass-toggle" id="authpass-toggle" type="button" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div><button id="authsubmit" type="submit">Entrar</button></form><button class="authswitch" id="authswitch" type="button">Criar uma conta</button><div class="authmsg" id="authmsg" role="status" aria-live="polite"></div></div></div>
 
 <div class="syncnotice" id="syncnotice" hidden role="status" aria-live="polite"><span id="syncnotetext">Há dados atualizados em outro dispositivo.</span><div class="syncactions"><button id="syncnow" type="button">Atualizar agora</button><button id="syncdismiss" type="button" aria-label="Agora não">Agora não</button></div></div>
 <div class="app">
@@ -225,6 +272,25 @@ body:not(.authenticated) .app{display:none!important}
 
 <dialog id="bk"><div class="dp"><div class="sht"><h2 id="bkt"></h2><button type="button" class="x" data-a="bkc" aria-label="Fechar">✕</button></div><p class="hint" id="bkh" style="margin:0 0 16px"></p><textarea id="bkx" style="width:100%;height:192px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:16px;font:12px/16px monospace"></textarea><div class="acts"><button type="button" id="bkb" class="pri">Copiar</button></div></div></dialog>
 
+<dialog id="sim"><div class="dp">
+<div class="sht"><h2>Simular gasto</h2><button type="button" class="x" data-sm="x" aria-label="Fechar">✕</button></div>
+<p class="hint">Teste um gasto ou uma renda sem alterar seus lançamentos. A simulação é temporária: fica só nesta tela e some ao recarregar.</p>
+<div class="seg" id="smK" role="group" aria-label="Tipo de simulação"><button type="button" data-sk="gu">Gasto</button><button type="button" data-sk="pc">Parcelado</button><button type="button" data-sk="rc">Recorrente</button><button type="button" data-sk="rn">Renda</button></div>
+<div id="smF">
+<label class="f"><span>Descrição (opcional)</span><input id="smD" maxlength="60" autocomplete="off" placeholder="Ex.: notebook"></label>
+<label class="f"><span id="smVl">Valor</span><input id="smV" class="vin" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
+<div class="two">
+<label class="f"><span id="smDl">Data</span><input id="smDt" type="date"></label>
+<label class="f" id="smPw" hidden><span>Parcelas</span><select id="smN"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option><option>18</option><option>24</option><option>36</option></select></label>
+<label class="f" id="smRw" hidden><span>Repetição</span><select id="smRp"></select></label>
+</div>
+<label class="f" id="smKw" hidden><span>Pagar com</span><select id="smC"></select></label>
+<p class="hint" id="smH" hidden></p>
+<div class="acts"><button type="button" class="dng" id="smCa" data-sm="ca" hidden>Cancelar edição</button><button type="button" class="pri" id="smAd" data-sm="ad">Adicionar à simulação</button></div>
+</div>
+<div id="smI"></div>
+<div id="smR"></div>
+</div></dialog>
 <script>
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -304,19 +370,22 @@ const spent=(cat,mi)=>S.tx.filter(t=>t.type=='out'&&t.cat==cat&&spM(t)==mi).redu
 function consumeProvision(cat,date,amount){let cents=Math.round(amount*100);const future=S.tx.filter(t=>t.type=='out'&&t.cat==cat&&!t.paid&&t.date>date&&!t.card).sort((a,b)=>a.date.localeCompare(b.date));for(const t of future){if(cents<=0)break;const available=Math.round((+t.value||0)*100),take=Math.min(available,cents);cents-=take;const remain=available-take;if(remain<=0)S.tx=S.tx.filter(x=>x.id!==t.id);else t.value=remain/100;}return amount-cents/100}
 function toast(msg,undo){clearTimeout(window._tt);const el=$('#ts');el.innerHTML=`<span>${esc(msg)}</span><button data-a="undo">Desfazer</button>`;el.hidden=false;window._undo=undo;window._tt=setTimeout(()=>{el.hidden=true;window._undo=null},8000)}
 const fmtPa=ms=>{const d=new Date(ms),k=iso(d.getFullYear(),d.getMonth(),d.getDate());return(k==T?'hoje':pad(d.getDate())+'/'+pad(d.getMonth()+1))+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+/* Situação do menor saldo da janela 10–14: negativo = crítica; abaixo de EARLY_ATENCAO = atenção; senão confortável. */
+const EARLY_ATENCAO=300,stOf=v=>{v=Math.round(v*100)/100;return v<0?'o':v<EARLY_ATENCAO?'w':'g'},ST_TXT={g:'confortável',w:'atenção',o:'crítico'};
 function earlyWindow(){
   const [cy,cm,cd]=T.split('-').map(Number),base=cy*12+(cm-1),start=cd>14?base+1:base;
   const months=[];
   for(let k=0;k<4;k++){
-    const mi=start+earlyPage*4+k,y=Math.floor(mi/12),m=mi-y*12,days=dim(y,m),d10=Math.min(10,days),d14=Math.min(14,days);
-    const b10=projAt(iso(y,m,d10)),vals=[];
+    const mi=start+earlyPage*4+k,y=Math.floor(mi/12),m=mi-y*12,days=dim(y,m),d10=Math.min(10,days),d14=Math.min(14,days),d15=Math.min(15,days);
+    const b10=projAt(iso(y,m,d10)),b15=projAt(iso(y,m,d15)),vals=[];
     for(let d=d10;d<=d14;d++)vals.push(projAt(iso(y,m,d)));
     const minv=Math.min(...vals),minDay=d10+vals.indexOf(minv);
-    months.push({label:MESL[m]+' '+y,day10:b10,minv,minDay});
+    months.push({label:MESL[m]+' '+y,day10:b10,day15:b15,minv,minDay,st:stOf(minv)});
   }
   const range=`${months[0].label} – ${months[3].label}`;
-  return `<div class="ct">Visão antecipada</div><div class="sub" style="margin:4px 0 12px">Saldo previsto no dia 10 e menor saldo entre os dias 10 e 14</div>${months.map(x=>`<div class="mr early-row"><span><b>${x.label}</b><small class="sub" style="display:block">Dia 10 · mínimo dia ${x.minDay}</small></span><b class="early-values ${x.minv<0?'out':''}">${brl(x.day10)}<small class="sub" style="display:block">${brl(x.minv)} mínimo</small></b></div>`).join('')}<div class="hint">Atenção especial à janela antes do recebimento do vale, dia 15.</div><div class="early-nav"><button data-early-page="-1" ${earlyPage===0?'disabled':''} aria-label="Meses anteriores">‹</button><span class="sub">${range}</span><button data-early-page="1" aria-label="Próximos quatro meses">›</button></div>`;
+  return `<div class="ct">Visão antecipada</div><div class="sub" style="margin:4px 0 12px">Menor saldo entre os dias 10 e 14, antes do adiantamento do dia 15</div>${months.map(x=>`<div class="mr early-row ${x.st}"><span><b><i class="edot"></i>${x.label}</b><small class="sub" style="display:block">dia 10 · ${brl(x.day10)}</small><small class="sub" style="display:block">dia 15 · ${brl(x.day15)}</small></span><b class="early-values ${x.st}">${brl(x.minv)}<small class="sub" style="display:block">mín. dia ${x.minDay} · ${ST_TXT[x.st]}</small></b></div>`).join('')}<div class="hint">O saldo do dia 15 já considera o adiantamento.</div><div class="early-nav"><button data-early-page="-1" ${earlyPage===0?'disabled':''} aria-label="Meses anteriores">‹</button><span class="sub">${range}</span><button data-early-page="1" aria-label="Próximos quatro meses">›</button></div><div class="early-sim"><button type="button" class="lnk" data-a="sim">Simular gasto</button>${SIM.items.length?`<span class="pill">Simulação ativa · ${SIM.items.length}</span>`:''}</div>`;
 }
+
 function vPer(){const s=stM(M),r=s.r,nw=curBal(),tot=dim(r.y,r.m),cur=T>=r.s&&T<=r.e,dd=+T.slice(8);
   const pdv=Math.min(pd||(cur?dd:tot),tot),pb=projAt(iso(r.y,r.m,pdv)),sob=s.i-s.o,base=Math.max(s.i,s.o,1);
   const by={};S.tx.forEach(t=>{if(t.type=='out'&&inD(ed(t),r))by[t.cat]=(by[t.cat]||0)+t.value});
@@ -365,7 +434,7 @@ function render(){const r=stM(M).r;
   $('#nav').hidden=tab=='aju'||tab=='crt';const tt=$('#ttl');tt.hidden=!(tab=='aju'||tab=='crt');tt.textContent=tab=='crt'?'Cartões':'Ajustes';
   for(const k in V)$('#v-'+k).hidden=k!=tab;
   $('#v-'+tab).innerHTML=V[tab]();
-  document.querySelectorAll('.tb').forEach(b=>b.setAttribute('aria-current',b.dataset.tab==tab?'page':'false'))}
+  document.querySelectorAll('.tb').forEach(b=>b.setAttribute('aria-current',b.dataset.tab==tab?'page':'false'));if($('#sim').open)simRefresh()}
 
 function setTy(t){ty=t;document.querySelectorAll('#sg button').forEach(b=>b.className=b.dataset.ty==t?'on '+t:'');
   $('#fC').innerHTML=catsOf(t).map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
@@ -416,6 +485,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data
   else if(d.ty)setTy(d.ty)
   else if(d.add){const[k,dt]=d.add.split('|');openSheet(null,{ty:k,date:dt})}
   else if(d.a=='new')openSheet()
+  else if(d.a=='sim')openSim()
   else if(d.a=='kn')openCard()
   else if(d.a=='ke')openCard(kc)
   else if(d.a=='kp')openSheet(null,{ty:'out',card:kc,date:T})
@@ -479,6 +549,109 @@ $('#cf').onsubmit=e=>{e.preventDefault();const name=$('#kn').value.trim(),close=
 $('#kx').onclick=()=>{if(!kxc){kxc=1;$('#kx').textContent='Toque de novo para excluir';return}
   S.tx=S.tx.filter(t=>t.card!=ke);S.cfg.cards=S.cfg.cards.filter(c=>c.id!=ke);kc='';ki='';save();$('#cd').close();render()};
 $('#cd').addEventListener('click',e=>{if(e.target==e.currentTarget)e.currentTarget.close()});
+/* ===== Simulador financeiro =====
+   Temporário: vive só na memória desta aba. Nunca grava em S, no localStorage nem na nuvem, e não altera lançamentos, recorrências nem parcelas reais.
+   Reaproveita a projeção existente: saldo simulado = projAt(d) (dados reais) + efeito dos itens simulados com data <= d. */
+const SIM={items:[],h:12,from:'',to:'',k:'gu',eid:null},SIM_MAX=120;
+const SIM_K={gu:{t:'out',n:'Gasto único',d:'Gasto simulado'},pc:{t:'out',n:'Compra parcelada',d:'Compra parcelada simulada'},rc:{t:'out',n:'Gasto recorrente',d:'Gasto recorrente simulado'},rn:{t:'in',n:'Renda',d:'Renda simulada'}};
+const szc=v=>{const n=brl(v).length;return n>13?' s2':n>11?' s1':''},bn=v=>`<span class="nw">${brl(v)}</span>`,fmtDF=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4),rnd2=v=>Math.round(v*100)/100,mEnd=mi=>{const y=Math.floor(mi/12),m=mi-y*12;return iso(y,m,dim(y,m))};
+const addM=(d,k)=>{const[y,m,dd]=d.split('-').map(Number),mm=m-1+k,yy=y+Math.floor(mm/12),mo=((mm%12)+12)%12;return iso(yy,mo,Math.min(dd,dim(yy,mo)))};
+/* período simulado: índices de mês (ano*12+mês), sempre a partir do mês atual */
+function simRange(){let a=M0,b;
+  if(SIM.h==='c'){a=Math.max(SIM.from?pIdx(SIM.from+'-01'):M0,M0);b=SIM.to?pIdx(SIM.to+'-01'):a+11}else b=M0+SIM.h-1;
+  if(b<a)b=a;const cut=b-a+1>SIM_MAX;if(cut)b=a+SIM_MAX-1;return{a,b,cut}}
+/* eventos simulados {date,v} (v com sinal) até o fim do período; compras no cartão usam o vencimento da fatura (invOf, a mesma regra dos lançamentos reais) */
+function simEv(b){const ev=[],eD=mEnd(b);
+  for(const it of SIM.items){const c=it.card?cardById(it.card):null,sg=it.type=='in'?1:-1,push=(d,v)=>{if(d>=T&&d<=eD)ev.push({id:it.id,date:d,v:sg*v})};
+    if(it.kind=='gu')push(c?invOf(c,it.date,0):it.date,it.value);
+    else if(it.kind=='pc'){const n=it.n,cents=Math.round(it.value*100),base=Math.floor(cents/n);for(let j=0;j<n;j++)push(c?invOf(c,it.date,j):addM(it.date,j),(j==n-1?cents-base*(n-1):base)/100)}
+    else{const cnt=it.freq=='u'?1:(it.months||Infinity);for(let j=0;j<cnt;j++){const d=addM(it.date,j);if(d>eD)break;push(d,it.value)}}}
+  return ev}
+const simD=(ev,d)=>{let s=0;for(const e of ev)if(e.date<=d)s+=e.v;return s};
+function simCalc(){const{a,b,cut}=simRange(),ev=simEv(b),rows=[],eD=mEnd(b),s0=a==M0?T:iso(Math.floor(a/12),a%12,1);
+  for(let mi=a;mi<=b;mi++){const y=Math.floor(mi/12),m=mi-y*12;let wb=Infinity,ws=Infinity,db=10,dS=10;
+    for(let d=10;d<=14;d++){const k=iso(y,m,d),pb=projAt(k),ps=pb+simD(ev,k);if(pb<wb){wb=pb;db=d}if(ps<ws){ws=ps;dS=d}}
+    const le=mEnd(mi),eb=projAt(le);
+    rows.push({mi,y,m,past:iso(y,m,14)<T,eb:rnd2(eb),es:rnd2(eb+simD(ev,le)),wb:rnd2(wb),ws:rnd2(ws),db,ds:dS})}
+  const dts=new Set([s0,eD]);CF().forEach(t=>{if(!t.paid&&t.date>=s0&&t.date<=eD)dts.add(t.date)});ev.forEach(e=>{if(e.date>=s0)dts.add(e.date)});
+  let mb={v:Infinity,d:s0},ms={v:Infinity,d:s0},ns=null;
+  [...dts].sort().forEach(d=>{const pb=projAt(d),ps=pb+simD(ev,d);if(pb<mb.v)mb={v:pb,d};if(ps<ms.v)ms={v:ps,d};if(ns===null&&ps<0)ns=d});
+  mb.v=rnd2(mb.v);ms.v=rnd2(ms.v);
+  const act=rows.filter(r=>!r.past),last=rows[rows.length-1];
+  return{a,b,cut,ev,rows,mb,ms,ns,impact:rnd2(last.es-last.eb),critB:act.filter(r=>r.wb<0).length,critS:act.filter(r=>r.ws<0).length,
+    attS:act.filter(r=>r.ws>=0&&r.ws<EARLY_ATENCAO).length,created:act.filter(r=>r.wb>=0&&r.ws<0)}}
+const simLM=rs=>rs.slice(0,4).map(r=>MES[r.m]+'/'+String(r.y).slice(2)).join(', ')+(rs.length>4?` e mais ${rs.length-4}`:'');
+function simAlerts(R){const A=[],neg=R.rows.filter(r=>!r.past&&r.ws<0),att=R.rows.filter(r=>!r.past&&r.ws>=0&&r.ws<EARLY_ATENCAO);
+  if(R.ns&&R.ms.v<0)A.push(['o',`Saldo negativo previsto a partir de ${fmtDF(R.ns)}. O menor saldo é ${bn(R.ms.v)}, em ${fmtDF(R.ms.d)}.`]);
+  if(neg.length)A.push(['o',`Período crítico (dias 10–14) com saldo negativo em ${neg.length} ${neg.length>1?'meses':'mês'}: ${simLM(neg)}.`]);
+  if(R.created.length)A.push(['o',`A simulação cria ${R.created.length} ${R.created.length>1?'períodos críticos novos':'período crítico novo'}: ${simLM(R.created)}.`]);
+  if(att.length)A.push(['w',`Saldo abaixo de ${bn(EARLY_ATENCAO)} entre os dias 10 e 14 em ${att.length} ${att.length>1?'meses':'mês'}: ${simLM(att)}.`]);
+  if(!A.length)A.push(['g','Nenhum saldo negativo previsto nem período de atenção neste intervalo.']);
+  return A}
+function simChart(R){const rs=R.rows,n=rs.length,W=320,H=160,L=8,Rg=8,Tp=16,Bt=24,vals=rs.flatMap(r=>[r.eb,r.es]),lo=Math.min(0,...vals),hi=Math.max(0,...vals),sp=hi-lo||1,
+  x=i=>n==1?W/2:L+i*(W-L-Rg)/(n-1),y=v=>Tp+(hi-v)/sp*(H-Tp-Bt),pl=k=>rs.map((r,i)=>`${x(i).toFixed(1)},${y(r[k]).toFixed(1)}`).join(' '),step=Math.max(1,Math.ceil(n/8)),z=y(0).toFixed(1);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Saldo projetado ao fim de cada mês: atual e simulado" style="display:block;height:auto"><line x1="${L}" x2="${W-Rg}" y1="${z}" y2="${z}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="${L}" y="${Tp-5}" class="ax" style="text-anchor:start">${cp(hi)}</text>${lo<0?`<text x="${L}" y="${(y(lo)-4).toFixed(1)}" class="ax" style="text-anchor:start">${cp(lo)}</text>`:''}<polyline points="${pl('eb')}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/><polyline points="${pl('es')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round"/>${rs.map((r,i)=>!r.past&&r.ws<0?`<circle cx="${x(i).toFixed(1)}" cy="${y(r.es).toFixed(1)}" r="4" fill="var(--out)"/>`:'').join('')}${rs.map((r,i)=>i%step==0?`<text x="${x(i).toFixed(1)}" y="${H-6}" class="ax"${i==0?' style="text-anchor:start"':i==n-1?' style="text-anchor:end"':''}>${MES[r.m]}${r.m==0||i==0?'/'+String(r.y).slice(2):''}</text>`:'').join('')}</svg>`}
+const simRowH=r=>{const st=r.past?'n':stOf(r.ws);
+  return `<div class="sm-r ${st}"><div class="sm-m"><i class="edot"></i><b>${MESL[r.m]} ${r.y}</b></div><div><small class="sub">Mín. 10–14${r.past?'':' · dia '+r.ds}</small>${r.past?'<b class="sm-v">—</b><small class="sub">janela já passou</small>':`<b class="sm-v ${st}">${brl(r.ws)}</b><small class="sub">atual ${bn(r.wb)}</small>`}</div><div><small class="sub">Fim do mês</small><b class="sm-v">${brl(r.es)}</b><small class="sub">atual ${bn(r.eb)}</small></div></div>`};
+function simDesc(it){const c=it.card?cardById(it.card):null,cn=c?` · ${esc(c.name)}`:'',mm=it.months?`${it.months} meses`:'até o fim do período';
+  if(it.kind=='gu')return c?`Gasto único · fatura de ${fmtD(invOf(c,it.date,0))}${cn}`:`Gasto único · ${fmtDF(it.date)}`;
+  if(it.kind=='pc')return `${it.n}x de ${brl(it.value/it.n)} · 1ª em ${fmtD(c?invOf(c,it.date,0):it.date)}${cn}`;
+  if(it.kind=='rc')return `Todo mês · desde ${fmtD(it.date)} · ${mm}`;
+  return it.freq=='u'?`Renda única · ${fmtDF(it.date)}`:`Renda mensal · desde ${fmtD(it.date)} · ${mm}`}
+const simRowI=it=>`<div class="row${SIM.eid==it.id?' sm-ed':''}"><button type="button" class="main" data-sm-ed="${it.id}"><span class="nm">${esc(it.desc)}</span><span class="mt"><i style="background:${it.type=='in'?'var(--in)':'var(--out)'}"></i>${simDesc(it)}</span></button><b class="v ${it.type=='in'?'in':'out'}">${it.type=='in'?'+':'−'}${brl(it.value)}${it.kind=='rc'||(it.kind=='rn'&&it.freq=='m')?'/mês':''}</b><button type="button" class="x" data-sm-rm="${it.id}" aria-label="Remover da simulação">✕</button></div>`;
+function simItems(){const h=SIM.h,chip=(v,t1,t2)=>`<button type="button" class="chip${h===v?' on':''}" data-sm-h="${v}"><b>${t1}</b><small>${t2}</small></button>`,rg=simRange(),ym=mi=>iso(Math.floor(mi/12),mi%12,1).slice(0,7),mn=ym(M0);
+  $('#smI').innerHTML=`<div class="bs"><span>Na simulação</span>${SIM.items.length?'<button type="button" class="add" data-sm="clr">Limpar tudo</button>':''}</div>${SIM.items.map(simRowI).join('')||'<p class="empty">Nenhum item ainda. Preencha acima e toque em Adicionar.</p>'}<div class="ct" style="margin:24px 0 8px">Período da simulação</div><div class="chips" style="margin:0 0 8px">${chip(12,'12','meses')}${chip(24,'24','meses')}${chip(36,'36','meses')}${chip('c','Outro','período')}</div>${h==='c'?`<div class="two"><label class="f" style="margin-top:8px"><span>De</span><input type="month" id="smFrom" min="${mn}" value="${ym(rg.a)}"></label><label class="f" style="margin-top:8px"><span>Até</span><input type="month" id="smTo" min="${mn}" value="${ym(rg.b)}"></label></div>`:''}`}
+function simReport(){const el=$('#smR');
+  if(!SIM.items.length){el.innerHTML='<p class="empty">Adicione um gasto ou uma renda para ver o impacto na sua projeção.</p>';return}
+  const R=simCalc(),rs=R.rows,f=rs[0],l=rs[rs.length-1],al=simAlerts(R);
+  el.innerHTML=`<div class="ct" style="margin:24px 0 0">Resultado da simulação</div><div class="sub">${MES[f.m]} ${f.y} – ${MES[l.m]} ${l.y} · ${rs.length} ${rs.length>1?'meses':'mês'}${R.cut?` (limitado a ${SIM_MAX} meses)`:''}</div><div class="sm-sum"><div class="sm-t"><small class="sub">Impacto no saldo final</small><b class="${R.impact<0?'o':R.impact>0?'in':''}${szc(R.impact)}">${R.impact>0?'+':''}${brl(R.impact)}</b><small class="sub">saldo final ${bn(l.es)} · atual ${bn(l.eb)}</small></div><div class="sm-t"><small class="sub">Menor saldo projetado</small><b class="${stOf(R.ms.v)}${szc(R.ms.v)}">${brl(R.ms.v)}</b><small class="sub">em ${fmtDF(R.ms.d)} · atual ${bn(R.mb.v)} (${fmtD(R.mb.d)})</small></div><div class="sm-t"><small class="sub">Períodos críticos (10–14)</small><b class="${R.critS?'o':''}">${R.critS}</b><small class="sub">atual: ${R.critB}${R.attS?` · atenção: ${R.attS}`:''}</small></div></div><div class="sm-al">${al.map(a=>`<div class="sm-a ${a[0]}"><i></i><span>${a[1]}</span></div>`).join('')}</div><div class="sm-ch">${simChart(R)}<div class="key"><span><i style="background:var(--mut)"></i>Atual projetado</span><span><i style="background:var(--acc)"></i>Simulado</span><span><i style="background:var(--out)"></i>Negativo entre 10 e 14</span></div></div><details class="sm-det" open><summary>Detalhamento mensal</summary>${rs.map(simRowH).join('')}</details><p class="hint" style="margin-top:16px">Parte do seu saldo e de tudo que já está lançado (contas, recorrências, parcelas e faturas). A simulação não altera nenhum lançamento e some ao recarregar a página.</p>`}
+const simRefresh=()=>{simItems();simReport()};
+function simHint(){const k=SIM.k,v=num($('#smV').value),dt=$('#smDt').value||T,c=(k=='gu'||k=='pc')&&S.cfg.cards.length&&$('#smC').value?cardById($('#smC').value):null,h=$('#smH');let t='';
+  $('#smDl').textContent={gu:'Data',pc:c?'Data da compra':'Data da 1ª parcela',rc:'Início',rn:$('#smRp').value=='u'?'Data':'Início'}[k];
+  if(k=='pc'){const n=+$('#smN').value||2;t=(v>0?`${n}x de ${brl(v/n)}. `:'')+(c?`1ª parcela na fatura que vence em ${fmtD(invOf(c,dt,0))}.`:`1ª parcela em ${fmtD(dt)}, as demais todo mês.`)}
+  else if(k=='gu'&&c)t=`Entra na fatura que vence em ${fmtD(invOf(c,dt,0))}.`;
+  else if(k=='rc'||(k=='rn'&&$('#smRp').value!='u'))t='Repete todo mês no mesmo dia, a partir da data escolhida.';
+  h.textContent=t;h.hidden=!t}
+function simKind(k){SIM.k=k;document.querySelectorAll('#smK button').forEach(b=>b.className=b.dataset.sk==k?'on '+SIM_K[k].t:'');
+  $('#smPw').hidden=k!='pc';$('#smRw').hidden=!(k=='rc'||k=='rn');$('#smKw').hidden=!((k=='gu'||k=='pc')&&S.cfg.cards.length);
+  $('#smDt').closest('.two').classList.toggle('one',!(k=='pc'||k=='rc'||k=='rn'));
+  $('#smVl').textContent={gu:'Valor',pc:'Valor total da compra',rc:'Valor por mês',rn:'Valor'}[k];
+  const mo=[['3','3 meses'],['6','6 meses'],['12','12 meses'],['24','24 meses'],['36','36 meses']],opt=a=>a.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+  $('#smRp').innerHTML=k=='rc'?opt([['0','Todo mês, até o fim do período'],...mo.map(o=>[o[0],'Por '+o[1]])]):k=='rn'?opt([['u','Única (uma vez)'],['0','Mensal, até o fim do período'],...mo.map(o=>[o[0],'Mensal por '+o[1]])]):'';
+  simHint()}
+function simReset(){SIM.eid=null;$('#smD').value='';$('#smV').value='';$('#smDt').value=T;$('#smDt').min=T;$('#smN').value='12';$('#smRp').selectedIndex=0;$('#smC').value='';$('#smAd').textContent='Adicionar à simulação';$('#smCa').hidden=true;simHint()}
+const simScroll=el=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+function simSave(){const k=SIM.k,v=num($('#smV').value);if(!(v>0)){$('#smV').focus();return}
+  let dt=$('#smDt').value||T;if(dt<T)dt=T;
+  const it={id:SIM.eid||uid(),kind:k,type:SIM_K[k].t,desc:$('#smD').value.trim()||SIM_K[k].d,value:v,date:dt};
+  if(k=='pc')it.n=+$('#smN').value||2;
+  if((k=='gu'||k=='pc')&&S.cfg.cards.length)it.card=$('#smC').value||'';
+  if(k=='rc'){it.freq='m';it.months=+$('#smRp').value||0}
+  if(k=='rn'){const r=$('#smRp').value;it.freq=r=='u'?'u':'m';it.months=r=='u'?0:+r||0}
+  const i=SIM.items.findIndex(x=>x.id==it.id);if(i>=0)SIM.items[i]=it;else SIM.items.push(it);
+  simReset();simRefresh();simScroll($('#smI'))}
+function simEdit(id){const it=SIM.items.find(x=>x.id==id);if(!it)return;SIM.eid=id;simKind(it.kind);
+  $('#smD').value=it.desc;$('#smV').value=fin(it.value);$('#smDt').value=it.date;
+  if(it.kind=='pc')$('#smN').value=String(it.n);
+  if(it.kind=='gu'||it.kind=='pc')$('#smC').value=it.card&&cardById(it.card)?it.card:'';
+  if(it.kind=='rc')$('#smRp').value=String(it.months||0);
+  if(it.kind=='rn')$('#smRp').value=it.freq=='u'?'u':String(it.months||0);
+  $('#smAd').textContent='Salvar alteração';$('#smCa').hidden=false;simHint();simItems();simScroll($('#smK'))}
+function openSim(){$('#smC').innerHTML='<option value="">Conta / dinheiro</option>'+S.cfg.cards.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');simKind(SIM.k);simReset();simRefresh();$('#sim').showModal()}
+$('#sim').addEventListener('click',e=>{if(e.target===e.currentTarget){e.currentTarget.close();return}
+  const b=e.target.closest('[data-sk],[data-sm],[data-sm-ed],[data-sm-rm],[data-sm-h]');if(!b)return;const d=b.dataset;
+  if(d.sk)simKind(d.sk);
+  else if(d.sm=='x')$('#sim').close();
+  else if(d.sm=='ad')simSave();
+  else if(d.sm=='ca'){simReset();simItems()}
+  else if(d.sm=='clr'){SIM.items=[];simReset();simRefresh()}
+  else if(d.smEd)simEdit(d.smEd);
+  else if(d.smRm){SIM.items=SIM.items.filter(x=>x.id!=d.smRm);if(SIM.eid==d.smRm)simReset();simRefresh()}
+  else if(d.smH){SIM.h=d.smH=='c'?'c':+d.smH;simRefresh()}});
+$('#sim').addEventListener('input',e=>{if(['smV','smDt','smN','smC','smRp'].includes(e.target.id))simHint()});
+$('#sim').addEventListener('change',e=>{if(e.target.id=='smFrom'||e.target.id=='smTo'){SIM.from=$('#smFrom').value;SIM.to=$('#smTo').value;simReport()}});
+$('#sim').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#smV,#smD')){e.preventDefault();simSave()}});
+$('#sim').addEventListener('close',()=>render());
 render();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});setInterval(()=>reg.update().catch(()=>{}),60*60*1000)}).catch(()=>{}));
 
@@ -491,15 +664,15 @@ const emptyData=()=>({cfg:{opening:0,cards:[],cats:[],budgets:{}},tx:[]});
 function readSyncMeta(){try{return JSON.parse(localStorage.getItem(CICLO_SYNC_KEY)||'{}')}catch{return {}}}
 function writeSyncMeta(m){try{localStorage.setItem(CICLO_SYNC_KEY,JSON.stringify(m))}catch{}}
 function authMessage(t){$('#authmsg').textContent=t||''}
-function showAuth(){document.body.classList.remove('authenticated');$('#authveil').style.display='flex';$('#syncnotice').hidden=true}
-function hideAuth(){document.body.classList.add('authenticated');$('#authveil').style.display='none'}
+function showAuth(){document.body.classList.remove('authenticated','authchecking');$('#authveil').style.display='flex';$('#syncnotice').hidden=true}
+function hideAuth(){document.body.classList.remove('authchecking');document.body.classList.add('authenticated');$('#authveil').style.display='none'}
 function hasData(x){if(!x||!Array.isArray(x.tx))return false;const c=x.cfg||{};return x.tx.length>0||(+c.opening||0)!==0||(Array.isArray(c.cards)&&c.cards.length>0)||(Array.isArray(c.cats)&&c.cats.length>0)||(c.budgets&&Object.keys(c.budgets).length>0)}
 function setSyncNotice(text,conflict=false){$('#syncnotetext').textContent=text;$('#syncnow').textContent=conflict?'Usar dados da nuvem':'Atualizar agora';$('#syncnotice').hidden=false;syncConflict=conflict?true:null}
 function hideSyncNotice(){$('#syncnotice').hidden=true;syncConflict=null}
 function queueCloudSave(){if(!supa||!cloudUser||cloudBusy||!authReady)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(saveCloudNow,900)}
 async function fetchCloud(){const {data,error}=await supa.from('ciclo_data').select('data,updated_at').eq('user_id',cloudUser.id).maybeSingle();if(error)throw error;return data}
 async function writeCloud(data,expectedStamp=null){const stamp=new Date().toISOString();let result;if(expectedStamp){result=await supa.from('ciclo_data').update({data,updated_at:stamp}).eq('user_id',cloudUser.id).eq('updated_at',expectedStamp).select('updated_at').maybeSingle();if(result.error)throw result.error;if(!result.data)throw new Error('CONFLICT: os dados na nuvem mudaram durante a gravação.')}else{result=await supa.from('ciclo_data').insert({user_id:cloudUser.id,data,updated_at:stamp}).select('updated_at').maybeSingle();if(result.error){if(result.error.code==='23505')throw new Error('CONFLICT: já existe uma versão na nuvem.');throw result.error}if(!result.data)throw new Error('Não foi possível confirmar a gravação na nuvem.')}writeSyncMeta({userId:cloudUser.id,lastCloudAt:result.data.updated_at||stamp,dirty:false});lastCloudStamp=result.data.updated_at||stamp;return lastCloudStamp}
-async function adoptCloud(row){if(!row?.data)return false;S=row.data;localStorage.setItem(K,JSON.stringify(S));writeSyncMeta({userId:cloudUser.id,lastCloudAt:row.updated_at||null,dirty:false});lastCloudStamp=row.updated_at||'';render();return true}
+async function adoptCloud(row){if(!row?.data)return false;S=row.data;localStorage.setItem(K,JSON.stringify(S));writeSyncMeta({userId:cloudUser.id,lastCloudAt:row.updated_at||null,dirty:false});lastCloudStamp=row.updated_at||'';_cf=null;render();return true}
 async function saveCloudNow(){if(!supa||!cloudUser||cloudBusy||!authReady)return;cloudBusy=true;try{const meta=readSyncMeta(),row=await fetchCloud();if(row?.updated_at&&meta.lastCloudAt&&row.updated_at>meta.lastCloudAt){if(meta.dirty){setSyncNotice('Há alterações neste aparelho e na nuvem. Escolha qual versão manter.',true);return}await adoptCloud(row);return}if(row?.updated_at&&meta.dirty&&(!meta.lastCloudAt||row.updated_at!==meta.lastCloudAt)){setSyncNotice('A nuvem e este aparelho possuem versões diferentes. Escolha qual versão manter.',true);return}await writeCloud(S,row?.updated_at||null)}catch(e){console.warn('Ciclo sync save:',e);if(String(e.message||e).includes('CONFLICT'))setSyncNotice('A nuvem mudou durante a gravação. Escolha qual versão manter.',true);else authMessage('Alteração salva neste aparelho. Sincronização pendente.')}finally{cloudBusy=false}}
 async function loadCloudForUser(user){cloudUser=user;const authOutBtn=$('#authout');if(authOutBtn)authOutBtn.hidden=false;cloudBusy=true;authReady=false;try{let meta=readSyncMeta();if(meta.userId&&meta.userId!==user.id){S=emptyData();localStorage.setItem(K,JSON.stringify(S));meta={userId:user.id,lastCloudAt:null,dirty:false};writeSyncMeta(meta)}const localRaw=localStorage.getItem(K);let local=localRaw?JSON.parse(localRaw):null;local=local&&Array.isArray(local.tx)?local:emptyData();const row=await fetchCloud();const cloud=row?.data||emptyData();const cloudStamp=row?.updated_at||'';const localHas=hasData(local),cloudHas=hasData(cloud);
  if(meta.userId===user.id&&meta.dirty){if(cloudStamp&&meta.lastCloudAt&&cloudStamp!==meta.lastCloudAt){S=local;setSyncNotice('Há alterações locais e na nuvem. Escolha qual versão manter.',true)}else{S=local;await writeCloud(S,cloudStamp||null)}}
@@ -507,22 +680,27 @@ async function loadCloudForUser(user){cloudUser=user;const authOutBtn=$('#authou
  else if(localHas&&!cloudHas){S=local;await writeCloud(S,row?.updated_at||null)}
  else if(!localHas&&!cloudHas){S=cloud;if(row?.updated_at){writeSyncMeta({userId:user.id,lastCloudAt:cloudStamp,dirty:false})}else await writeCloud(S,null)}
  else if(localHas&&cloudHas){if(meta.userId!==user.id||!meta.lastCloudAt){const useCloud=confirm('Esta é a primeira sincronização deste aparelho.\n\nOK: usar os dados da nuvem.\nCancelar: enviar os dados deste aparelho para a nuvem.');if(useCloud){S=cloud;writeSyncMeta({userId:user.id,lastCloudAt:cloudStamp,dirty:false})}else{S=local;await writeCloud(S,cloudStamp||null)}}else if(meta.dirty){if(cloudStamp&&cloudStamp!==meta.lastCloudAt){S=local;setSyncNotice('Há alterações locais e na nuvem. Escolha qual versão manter.',true)}else{S=local;await writeCloud(S,cloudStamp||null)}}else{S=cloud;writeSyncMeta({userId:user.id,lastCloudAt:cloudStamp,dirty:false})}}
- localStorage.setItem(K,JSON.stringify(S));lastCloudStamp=readSyncMeta().lastCloudAt||cloudStamp;render();authReady=true
+ localStorage.setItem(K,JSON.stringify(S));lastCloudStamp=readSyncMeta().lastCloudAt||cloudStamp;_cf=null;render();authReady=true
  }catch(e){console.error('Ciclo cloud load:',e);authMessage('Não foi possível sincronizar agora. Seus dados locais foram preservados.');authReady=true}finally{cloudBusy=false}}
 async function checkCloudUpdates({automatic=true}={}){if(!supa||!cloudUser||cloudBusy||!authReady)return;try{const row=await fetchCloud();if(!row?.updated_at||row.updated_at===lastCloudStamp)return;const meta=readSyncMeta();if(meta.dirty){setSyncNotice('Outro dispositivo atualizou a nuvem. Há alterações locais pendentes.',true);return}if(meta.lastCloudAt&&row.updated_at>meta.lastCloudAt){if(automatic){await adoptCloud(row);hideSyncNotice();return}setSyncNotice('Dados atualizados em outro dispositivo.');lastCloudStamp=row.updated_at}}catch(e){console.warn('Ciclo cloud check:',e)}}
 async function applyCloudUpdate(){if(!supa||!cloudUser)return;cloudBusy=true;try{const row=await fetchCloud();if(row?.data)await adoptCloud(row);hideSyncNotice()}catch(e){authMessage('Não foi possível atualizar da nuvem: '+(e.message||e))}finally{cloudBusy=false}}
 async function keepLocalAndUpload(){if(!supa||!cloudUser)return;cloudBusy=true;try{const row=await fetchCloud();await writeCloud(S,row?.updated_at||null);hideSyncNotice()}catch(e){if(String(e.message||e).includes('CONFLICT'))setSyncNotice('A nuvem mudou novamente. Atualize e confira os dados antes de tentar enviar.',true);else authMessage('Não foi possível enviar seus dados: '+(e.message||e))}finally{cloudBusy=false}}
-async function initCicloAuth(){$('#syncnow').onclick=async()=>{await applyCloudUpdate()};$('#syncdismiss').onclick=async()=>{if(syncConflict){const choice=confirm('Deseja enviar seus dados locais para a nuvem e substituir a versão atual?');if(choice)await keepLocalAndUpload();else hideSyncNotice()}else hideSyncNotice()};if(!window.supabase){authMessage('Falha ao carregar serviço de autenticação. Recarregue a página.');return}supa=window.supabase.createClient(CICLO_SUPABASE_URL,CICLO_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:'ciclo.auth.v1'}});
+async function initCicloAuth(){$('#syncnow').onclick=async()=>{await applyCloudUpdate()};$('#syncdismiss').onclick=async()=>{if(syncConflict){const choice=confirm('Deseja enviar seus dados locais para a nuvem e substituir a versão atual?');if(choice)await keepLocalAndUpload();else hideSyncNotice()}else hideSyncNotice()};if(!window.supabase){authMessage('Falha ao carregar serviço de autenticação. Recarregue a página.');showAuth();return}supa=window.supabase.createClient(CICLO_SUPABASE_URL,CICLO_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:'ciclo.auth.v1'}});
  document.addEventListener('click',e=>{if(e.target&&e.target.id==='authout'&&confirm('Deseja realmente sair da sua conta?'))supa.auth.signOut()});
  $('#authpass-toggle').onclick=()=>{const input=$('#authpass'),btn=$('#authpass-toggle'),visible=input.type==='password';input.type=visible?'text':'password';btn.textContent=visible?'Ocultar':'Mostrar';btn.setAttribute('aria-label',visible?'Ocultar senha':'Mostrar senha');btn.setAttribute('aria-pressed',visible?'true':'false')};
  $('#authswitch').onclick=()=>{authMode=authMode==='login'?'signup':'login';$('#authhead').textContent=authMode==='login'?'Entrar no Ciclo':'Criar conta no Ciclo';$('#authsubmit').textContent=authMode==='login'?'Entrar':'Cadastrar';$('#authswitch').textContent=authMode==='login'?'Criar uma conta':'Já tenho conta';$('#authpass').autocomplete=authMode==='login'?'current-password':'new-password';$('#authpass').value='';authMessage('')};
  $('#authform').onsubmit=async e=>{e.preventDefault();const btn=$('#authsubmit');btn.disabled=true;authMessage('Aguarde...');try{const email=$('#authemail').value.trim(),password=$('#authpass').value;let r=authMode==='login'?await supa.auth.signInWithPassword({email,password}):await supa.auth.signUp({email,password,options:{emailRedirectTo:'https://qarierrefsbor.github.io/financas/'}});if(r.error){authMessage(r.error.message);return}if(authMode==='signup'&&!r.data.session){authMessage('Cadastro criado. Verifique seu e-mail para confirmar a conta.');return}if(r.data.user){await loadCloudForUser(r.data.user);hideAuth();startCloudPolling()}}catch(err){authMessage('Não foi possível concluir. Verifique sua conexão e tente novamente.')}finally{btn.disabled=false}};
- const {data,error}=await supa.auth.getSession();if(error){authMessage('Não foi possível validar a sessão.');showAuth();return}if(data.session?.user){await loadCloudForUser(data.session.user);hideAuth();startCloudPolling()}else showAuth();
- supa.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){cloudUser=null;authReady=false;clearInterval(pollTimer);clearTimeout(cloudTimer);$('#authout').hidden=true;hideSyncNotice();showAuth()}else if((event==='SIGNED_IN'||event==='TOKEN_REFRESHED')&&session?.user&&cloudUser?.id!==session.user.id){setTimeout(async()=>{if(cloudUser?.id===session.user.id)return;await loadCloudForUser(session.user);hideAuth();startCloudPolling()},0)}})
+ let sess=null,sessErr=null;try{const r=await supa.auth.getSession();sess=r.data?.session||null;sessErr=r.error||null}catch(e){sessErr=e}
+ if(sess?.user){try{await loadCloudForUser(sess.user);hideAuth();startCloudPolling()}catch(e){console.error('Ciclo init:',e);authMessage('Não foi possível abrir o app. Entre novamente.');showAuth()}}
+ else if(sessErr||hasStoredSession()){/* há sessão salva, mas não deu para validar agora (ex.: sem internet): segue tentando sem piscar o login */$('#authloadt').textContent='Sem conexão. Tentando restaurar sua sessão…';authMessage('Sem conexão. Sua sessão será restaurada automaticamente quando a internet voltar.');watchSessionRetry()}
+ else showAuth();
+ supa.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){cloudUser=null;authReady=false;clearInterval(pollTimer);clearTimeout(cloudTimer);const ao=$('#authout');if(ao)ao.hidden=true;SIM.items=[];hideSyncNotice();showAuth()}else if((event==='SIGNED_IN'||event==='TOKEN_REFRESHED')&&session?.user&&cloudUser?.id!==session.user.id){setTimeout(async()=>{if(cloudUser?.id===session.user.id)return;await loadCloudForUser(session.user);hideAuth();startCloudPolling()},0)}})
 }
+const hasStoredSession=()=>{try{return !!localStorage.getItem('ciclo.auth.v1')}catch{return false}};
+function watchSessionRetry(){let t=null;const stop=()=>{clearInterval(t);removeEventListener('online',tick)},tick=async()=>{if(cloudUser)return stop();try{const r=await supa.auth.getSession(),u=r.data?.session?.user;if(u&&!cloudUser){authMessage('');await loadCloudForUser(u);hideAuth();startCloudPolling();stop()}else if(!r.data?.session&&!hasStoredSession()){stop();showAuth()}}catch(e){}};t=setInterval(tick,15000);addEventListener('online',tick)}
 let realtimeChannel=null;function startCloudPolling(){clearInterval(pollTimer);pollTimer=setInterval(()=>checkCloudUpdates({automatic:true}),15000);if(realtimeChannel){supa.removeChannel(realtimeChannel);realtimeChannel=null}if(supa&&cloudUser){realtimeChannel=supa.channel('ciclo-sync-'+cloudUser.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'ciclo_data',filter:'user_id=eq.'+cloudUser.id},()=>checkCloudUpdates({automatic:true})).subscribe()}checkCloudUpdates({automatic:true});document.removeEventListener('visibilitychange',onCicloVisible);window.removeEventListener('focus',onCicloVisible);document.addEventListener('visibilitychange',onCicloVisible);window.addEventListener('focus',onCicloVisible)}function onCicloVisible(){if(document.visibilityState==='visible')checkCloudUpdates({automatic:true})}
 
-const authLib=document.createElement('script');authLib.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';authLib.onload=initCicloAuth;authLib.onerror=()=>authMessage('Não foi possível carregar o Supabase JS.');document.head.appendChild(authLib);
+const authLib=document.createElement('script');authLib.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';authLib.onload=initCicloAuth;authLib.onerror=()=>{authMessage('Não foi possível carregar o Supabase JS.');showAuth()};setTimeout(()=>{if(document.body.classList.contains('authchecking')){if(!$('#authmsg').textContent)authMessage('A verificação da sessão está demorando. Verifique sua conexão.');showAuth()}},12000);document.head.appendChild(authLib);
 </script>
 </body>
 </html>
